@@ -1,0 +1,8 @@
+Tên phim: mưa đỏ
+Phòng chiếu: 1
+Tổng vé: 20
+Vé bán ra: 15
+Vé tồn: 5
+Tỉ lệ vé bán ra: 75.00%
+Doanh thu: 375,000 VND
+Xếp hạng doanh thu: 1

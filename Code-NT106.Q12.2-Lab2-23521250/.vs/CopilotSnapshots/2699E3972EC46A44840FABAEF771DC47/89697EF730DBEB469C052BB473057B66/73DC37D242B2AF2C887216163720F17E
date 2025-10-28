@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.IO;
+using System.Text.Json;
+
+namespace Code_NT106.Q12._2_Lab2_23521250
+{
+    public class Phim
+    {
+        public string TenPhim { get; set; }
+        public int TongVe { get; set; }
+        public int VeBan { get; set; }
+        public double GiaVe { get; set; }
+
+        public int VeTon => TongVe - VeBan;
+        public double TiLeBan => TongVe == 0 ? 0 : (double)VeBan / TongVe * 100;
+        public double DoanhThu => VeBan * GiaVe;
+    }
+
+    public partial class Bai5 : Form
+    {
+        List<Phim> dsPhim = new List<Phim>();
+        public Bai5()
+        {
+            InitializeComponent();
+        }
+
+        private void btn_them_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Phim p = new Phim()
+                {
+                    TenPhim = txtTenPhim.Text,
+                    TongVe = int.Parse(txtTongVe.Text),
+                    VeBan = int.Parse(txtVeBanRa.Text),
+                    GiaVe = double.Parse(txtGiaVe.Text)
+                };
+
+                dsPhim.Add(p);
+                dgvPhim.DataSource = null;
+                dgvPhim.DataSource = dsPhim;
+            }
+            catch
+            {
+                MessageBox.Show("Vui lòng nhập đúng định dạng dữ liệu!");
+            }
+        }
+
+        private void btn_ghi_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var options = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(dsPhim, options);
+                File.WriteAllText("input5.json", json);
+                MessageBox.Show("Đã ghi danh sách xuống file input5.json");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi ghi file: {ex.Message}");
+            }
+        }
+
+        private async void btn_doc_Click(object sender, EventArgs e)
+        {
+            if (!File.Exists("input5.json"))
+            {
+                MessageBox.Show("Chưa có file input5.json. Hãy ghi file trước!");
+                return;
+            }
+
+            List<Phim> danhSach;
+            try
+            {
+                string json = await File.ReadAllTextAsync("input5.json");
+                danhSach = JsonSerializer.Deserialize<List<Phim>>(json) ?? new List<Phim>();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi đọc file: {ex.Message}");
+                return;
+            }
+
+            var sapXep = danhSach.OrderByDescending(p => p.DoanhThu).ToList();
+
+            progressBar1.Minimum = 0;
+            progressBar1.Maximum = Math.Max(0, sapXep.Count);
+            progressBar1.Value = 0;
+            progressBar1.Style = ProgressBarStyle.Continuous;
+
+            using (StreamWriter sw = new StreamWriter("output5.txt"))
+            {
+                sw.WriteLine("THỐNG KÊ DOANH THU PHIM");
+                sw.WriteLine("=====================================");
+
+                for (int i = 0; i < sapXep.Count; i++)
+                {
+                    var p = sapXep[i];
+                    sw.WriteLine($"Tên phim: {p.TenPhim}");
+                    sw.WriteLine($"Vé bán ra: {p.VeBan}");
+                    sw.WriteLine($"Vé tồn: {p.VeTon}");
+                    sw.WriteLine($"Tỉ lệ vé bán ra: {p.TiLeBan:F2}%");
+                    sw.WriteLine($"Doanh thu: {p.DoanhThu:N0} VND");
+                    sw.WriteLine($"Xếp hạng doanh thu: {i + 1}");
+                    sw.WriteLine("-------------------------------------");
+
+                    progressBar1.Value = i + 1;
+                    await Task.Delay(300);
+                }
+            }
+
+            MessageBox.Show("Đã xuất file output5.txt thành công!");
+        }
+    }
+}

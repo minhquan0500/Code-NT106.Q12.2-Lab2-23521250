@@ -1,0 +1,220 @@
+﻿namespace Code_NT106.Q12._2_Lab2_23521250
+{
+    partial class Bai5
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            txtGiaVe = new TextBox();
+            txtTenPhim = new TextBox();
+            txtTongVe = new TextBox();
+            label5 = new Label();
+            txtVeBanRa = new TextBox();
+            btn_them = new Button();
+            btn_ghi = new Button();
+            btn_doc = new Button();
+            dgvPhim = new DataGridView();
+            progressBar1 = new ProgressBar();
+            ((System.ComponentModel.ISupportInitialize)dgvPhim).BeginInit();
+            SuspendLayout();
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 15F);
+            label1.Location = new Point(130, 104);
+            label1.Name = "label1";
+            label1.Size = new Size(218, 35);
+            label1.TabIndex = 0;
+            label1.Text = "Quản Lý Phòng Vé";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 12F);
+            label2.Location = new Point(62, 173);
+            label2.Name = "label2";
+            label2.Size = new Size(90, 28);
+            label2.TabIndex = 1;
+            label2.Text = "Tên Phim";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 12F);
+            label3.Location = new Point(62, 226);
+            label3.Name = "label3";
+            label3.Size = new Size(83, 28);
+            label3.TabIndex = 2;
+            label3.Text = "Tổng Vé";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 12F);
+            label4.Location = new Point(25, 283);
+            label4.Name = "label4";
+            label4.Size = new Size(127, 28);
+            label4.TabIndex = 3;
+            label4.Text = "Giá Vé Chuẩn";
+            // 
+            // txtGiaVe
+            // 
+            txtGiaVe.Location = new Point(191, 287);
+            txtGiaVe.Name = "txtGiaVe";
+            txtGiaVe.Size = new Size(256, 27);
+            txtGiaVe.TabIndex = 7;
+            // 
+            // txtTenPhim
+            // 
+            txtTenPhim.Location = new Point(191, 177);
+            txtTenPhim.Name = "txtTenPhim";
+            txtTenPhim.Size = new Size(256, 27);
+            txtTenPhim.TabIndex = 9;
+            // 
+            // txtTongVe
+            // 
+            txtTongVe.Location = new Point(191, 230);
+            txtTongVe.Name = "txtTongVe";
+            txtTongVe.Size = new Size(256, 27);
+            txtTongVe.TabIndex = 10;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 12F);
+            label5.Location = new Point(48, 339);
+            label5.Name = "label5";
+            label5.Size = new Size(97, 28);
+            label5.TabIndex = 11;
+            label5.Text = "Vé Bán Ra";
+            // 
+            // txtVeBanRa
+            // 
+            txtVeBanRa.Location = new Point(191, 343);
+            txtVeBanRa.Name = "txtVeBanRa";
+            txtVeBanRa.Size = new Size(256, 27);
+            txtVeBanRa.TabIndex = 12;
+            // 
+            // btn_them
+            // 
+            btn_them.Location = new Point(62, 401);
+            btn_them.Name = "btn_them";
+            btn_them.Size = new Size(94, 29);
+            btn_them.TabIndex = 13;
+            btn_them.Text = "Thêm";
+            btn_them.UseVisualStyleBackColor = true;
+            btn_them.Click += btn_them_Click;
+            // 
+            // btn_ghi
+            // 
+            btn_ghi.Location = new Point(212, 401);
+            btn_ghi.Name = "btn_ghi";
+            btn_ghi.Size = new Size(94, 29);
+            btn_ghi.TabIndex = 14;
+            btn_ghi.Text = "Ghi file";
+            btn_ghi.UseVisualStyleBackColor = true;
+            btn_ghi.Click += btn_ghi_Click;
+            // 
+            // btn_doc
+            // 
+            btn_doc.Location = new Point(371, 401);
+            btn_doc.Name = "btn_doc";
+            btn_doc.Size = new Size(94, 29);
+            btn_doc.TabIndex = 15;
+            btn_doc.Text = "Đọc file";
+            btn_doc.UseVisualStyleBackColor = true;
+            btn_doc.Click += btn_doc_Click;
+            // 
+            // dgvPhim
+            // 
+            dgvPhim.BackgroundColor = SystemColors.ButtonHighlight;
+            dgvPhim.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPhim.Location = new Point(615, 141);
+            dgvPhim.Name = "dgvPhim";
+            dgvPhim.RowHeadersWidth = 51;
+            dgvPhim.Size = new Size(378, 277);
+            dgvPhim.TabIndex = 16;
+            // 
+            // progressBar1
+            // 
+            progressBar1.Location = new Point(140, 472);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(244, 29);
+            progressBar1.TabIndex = 17;
+            // 
+            // Bai5
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1221, 619);
+            Controls.Add(progressBar1);
+            Controls.Add(dgvPhim);
+            Controls.Add(btn_doc);
+            Controls.Add(btn_ghi);
+            Controls.Add(btn_them);
+            Controls.Add(txtVeBanRa);
+            Controls.Add(label5);
+            Controls.Add(txtTongVe);
+            Controls.Add(txtTenPhim);
+            Controls.Add(txtGiaVe);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Name = "Bai5";
+            Text = "Bai5";
+            ((System.ComponentModel.ISupportInitialize)dgvPhim).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private ComboBox comboBox1;
+        private ComboBox comboBox2;
+        private TextBox txtGiaVe;
+        private TextBox txtTenPhim;
+        private TextBox txtTongVe;
+        private Label label5;
+        private TextBox txtVeBanRa;
+        private Button btn_them;
+        private Button btn_ghi;
+        private Button btn_doc;
+        private TextBox textBox2;
+        private Label label6;
+        private DataGridView dgvPhim;
+        private ProgressBar progressBar1;
+    }
+}

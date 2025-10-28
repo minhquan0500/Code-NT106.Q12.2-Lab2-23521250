@@ -1,0 +1,121 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.IO;
+
+namespace Code_NT106.Q12._2_Lab2_23521250
+{
+    public partial class Bai4 : Form
+    {
+        List<string> students = new List<string>();
+        public Bai4()
+        {
+            InitializeComponent();
+        }
+
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+            string name = txtName.Text;
+            string id = txtID.Text;
+            string phone = txtPhone.Text;
+            float c1 = float.Parse(txtCourse1.Text);
+            float c2 = float.Parse(txtCourse2.Text);
+            float c3 = float.Parse(txtCourse3.Text);
+            float avg = (c1 + c2 + c3) / 3;
+            txtAverage.Text = avg.ToString("F2");
+
+            string formatted =
+                $"Họ tên: {name}\n" +
+                $"MSSV: {id}\n" +
+                $"SĐT: {phone}\n" +
+                $"Điểm 1: {c1}\n" +
+                $"Điểm 2: {c2}\n" +
+                $"Điểm 3: {c3}\n" +
+                $"Điểm TB: {avg:F2}\n" +
+                $"--------------------------";
+
+            students.Add($"{name},{id},{phone},{c1},{c2},{c3},{avg:F2}");
+            rtbDisplay.AppendText(formatted + Environment.NewLine + Environment.NewLine);
+        }
+
+        private void btn_write_Click(object sender, EventArgs e)
+        {
+            File.WriteAllLines("student.txt", students);
+            MessageBox.Show("Đã ghi danh sách xuống file");
+        }
+
+        private void btn_read_Click(object sender, EventArgs e)
+        {
+            if (!File.Exists("input4.txt"))
+            {
+                MessageBox.Show("File không tồn tại");
+                return;
+            }
+
+            rtbDisplay.Clear();
+            students.Clear();
+
+            string[] lines = File.ReadAllLines("input4.txt");
+            foreach (string line in lines)
+            {
+                string[] p = line.Split(',');
+                if (p.Length == 7)
+                {
+                    Student s = new Student(p[0], p[1], p[2],
+                        float.Parse(p[3]), float.Parse(p[4]), float.Parse(p[5]), float.Parse(p[6]));
+                    students.Add($"{s.Name},{s.ID},{s.Phone},{s.Diem1},{s.Diem2},{s.Diem3},{s.Avg:F2}");
+
+                    rtbDisplay.AppendText(
+                        $"Họ tên: {s.Name}\n" +
+                        $"MSSV: {s.ID}\n" +
+                        $"Điện thoại: {s.Phone}\n" +
+                        $"Điểm 1: {s.Diem1}\n" +
+                        $"Điểm 2: {s.Diem2}\n" +
+                        $"Điểm 3: {s.Diem3}\n" +
+                        $"Điểm TB: {s.Avg:F2}\n\n"
+                    );
+                }
+            }
+
+            if (students.Count > 0)
+            {
+                string[] last = students[students.Count - 1].Split(',');
+                txtName_Read.Text = last[0];
+                txtID_Read.Text = last[1];
+                txtPhone_Read.Text = last[2];
+                txtCourse1_Read.Text = last[3];
+                txtCourse2_Read.Text = last[4];
+                txtCourse3_Read.Text = last[5];
+                txtAverage_Read.Text = last[6];
+            }
+        }
+        public class Student
+        {
+            public string Name;
+            public string ID;
+            public string Phone;
+            public float Diem1, Diem2, Diem3, Avg;
+            public Student(string n, string i, string p, float d1, float d2, float d3, float a)
+            {
+                Name = n; ID = i; Phone = p; Diem1 = d1; Diem2 = d2; Diem3 = d3; Avg = a;
+            }
+
+            public static implicit operator Student(string v)
+            {
+                throw new NotImplementedException();
+            }
+        }
+    }
+
+}
+    
+
+
+
+

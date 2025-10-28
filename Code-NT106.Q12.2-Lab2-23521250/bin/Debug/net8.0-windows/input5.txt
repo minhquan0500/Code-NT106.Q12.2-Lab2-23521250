@@ -1,0 +1,12 @@
+[
+  {
+    "TenPhim": "m\u01B0a \u0111\u1ECF",
+    "TongVe": 20,
+    "VeBan": 15,
+    "GiaVe": 25000,
+    "PhongChieu": "1",
+    "VeTon": 5,
+    "TiLeBan": 75,
+    "DoanhThu": 375000
+  }
+]
